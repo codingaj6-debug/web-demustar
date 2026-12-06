@@ -42,7 +42,14 @@ export const hero = {
     "Wadah resmi aspirasi, informasi, dan dokumentasi kegiatan taruna. Terbuka untuk didengar, tertata untuk ditindaklanjuti.",
   primaryCta: { label: "Sampaikan Aspirasi", href: "/aspirasi" },
   secondaryCta: { label: "Lihat Kegiatan", href: "/kegiatan" },
+  /**
+   * Foto background hero. `null` = belum ada foto asli DEMUSTAR, jadi hero
+   * memakai gradien netral. Admin mengisi ini lewat dashboard Pengaturan.
+   * PRD melarang memakai foto organisasi lain sebagai pengganti.
+   */
+  image: null as { src: string; alt: string } | null,
 };
+
 
 export const stats = [
   { label: "Berita terbit", value: 24 },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -98,13 +99,39 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden"
     >
-      {/* Hero photo placeholder. Replaced by the admin-uploaded DEMUSTAR photo. */}
+      {/*
+        Hero background. `hero.image` is filled by the admin through the dashboard
+        (Settings → foto background hero). Until a real DEMUSTAR photo is uploaded
+        we render a neutral navy/ink gradient instead of inventing an image.
+        The dark overlay keeps the headline readable on every screen size, and the
+        slow zoom-out runs once on load.
+      */}
       <motion.div
         aria-hidden="true"
         style={{ y }}
         className="absolute inset-0 -z-10 motion-reduce:transform-none"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-navy via-ink to-ink" />
+        <motion.div
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 motion-reduce:transform-none"
+        >
+          {hero.image ? (
+            <Image
+              src={hero.image.src}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-navy via-ink to-ink" />
+          )}
+        </motion.div>
+
+        {/* Subtle diagonal texture so the placeholder does not look empty. */}
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
@@ -112,8 +139,11 @@ export function Hero() {
               "repeating-linear-gradient(115deg, #c9a227 0px, #c9a227 1px, transparent 1px, transparent 64px)",
           }}
         />
-        {/* Dark overlay keeps the headline readable at every screen size. */}
-        <div className="absolute inset-0 bg-ink/70" />
+
+        {/* Layered overlay: stronger at the bottom-left where the text sits. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40" />
+        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
       </motion.div>
 
       <div className="mx-auto max-w-6xl px-5 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-24">
@@ -172,8 +202,9 @@ export function Hero() {
             variants={item}
             className="mt-6 text-xs text-muted-foreground/80"
           >
-            Foto hero masih placeholder — akan diganti foto resmi DEMUSTAR
-            melalui dashboard.
+            {hero.image
+              ? null
+              : "Foto hero belum diunggah admin — sementara memakai latar netral."}
           </motion.p>
         </motion.div>
 

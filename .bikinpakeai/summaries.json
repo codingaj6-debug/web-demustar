@@ -1,0 +1,362 @@
+{
+  ".agents/skills/build-feature/SKILL.md": {
+    "summary": "Skill `build-feature` untuk agen AI: panduan membangun atau mengubah fitur pada starter Next.js ini, mencakup UI, route API terautentikasi, service, dan data PostgreSQL. Menetapkan alur route di `src/app/api` → `withApiSession` → validator `src/validators` → service `src/services/*.service.ts` → skema Drizzle, serta aturan validasi, isolasi kepemilikan baris, dan pengujian seperti `e2e/notes.spec.ts`."
+  },
+  ".agents/skills/create-variant/SKILL.md": {
+    "summary": "Skill `create-variant` yang menjelaskan cara membuat turunan (dashboard, chatbot, dsb.) dari base PostgreSQL ini memakai `npm run create:variant -- <slug> <destination>`. Menegaskan penyalinan memakai allowlist sumber, tidak menyalin `.env.local` maupun database, dan bahwa fitur produk turunan tetap harus dibangun terpisah."
+  },
+  ".agents/skills/dev-database/SKILL.md": {
+    "summary": "Skill `dev-database` untuk menyalakan, memeriksa, mematikan, dan men-debug PostgreSQL lokal lewat Docker Compose memakai `npm run db:up`, `db:status`, `db:logs`, dan `db:down`. Menjelaskan bahwa app Next.js berjalan di host, volume data harus dipertahankan, serta `MIGRATION_DATABASE_URL` dipakai untuk migrasi."
+  },
+  ".agents/skills/starter-setup/SKILL.md": {
+    "summary": "Skill `starter-setup` yang memandu persiapan awal proyek: `npm run setup` untuk memasang dependensi, membuat secret dan port database, menyalakan PostgreSQL, migrasi, lalu `npm run doctor`. Juga mengatur cara menyalakan `npm run dev` dengan `BETTER_AUTH_URL` yang sesuai origin."
+  },
+  ".bikinpakeaiignore": {
+    "summary": "Berkas ignore tambahan untuk sinkronisasi BikinPakeAI dengan sintaks `.gitignore`. Saat ini hanya berisi komentar contoh; secret, `node_modules`, output build, dan berkas `.env*` selalu diblokir oleh CLI tanpa perlu didaftarkan di sini."
+  },
+  ".claude/skills/bikinpakeai/SKILL.md": {
+    "summary": "Skill `bikinpakeai` versi Claude Code: panduan lengkap menghubungkan, mengindeks, dan menyinkronkan repositori dengan workspace BikinPakeAI melalui CLI `npx @bikinpakeai/cli`. Memuat format `summaries.json`, aturan keamanan (raw source tidak pernah diunggah), serta alur kerja tugas dari plan, termasuk perintah `task next`, `task start`, dan `task complete`."
+  },
+  ".codex/config.toml": {
+    "summary": "Konfigurasi MCP tingkat proyek untuk Codex yang mendaftarkan server `context7` melalui URL HTTP, dengan batas waktu startup dan tool. Dipakai agar agen bisa mengambil dokumentasi pustaka terbaru saat membangun fitur."
+  },
+  ".codex/skills/bikinpakeai/SKILL.md": {
+    "summary": "Salinan skill `bikinpakeai` untuk Codex, identik dengan versi Claude Code: alur `connect` → `sync --plan` → tulis `summaries.json` → `sync`, format ringkasan per file, dan aturan keras agar kode sumber maupun secret tidak pernah dikirim ke server."
+  },
+  ".cursor/mcp.json": {
+    "summary": "Konfigurasi MCP untuk Cursor yang mendaftarkan satu server `context7` berbasis URL HTTP. Berkas ini memungkinkan asisten di Cursor memakai tool dokumentasi Context7."
+  },
+  ".cursor/rules/starter.mdc": {
+    "summary": "Aturan Cursor dengan `alwaysApply: true` yang mengarahkan agen membaca `AGENTS.md` di root proyek, mengikuti panduan stack, Context7, dan validasi, lalu membuka berkas `.agents/skills/*/SKILL.md` yang relevan secara langsung."
+  },
+  ".cursor/skills/bikinpakeai/SKILL.md": {
+    "summary": "Salinan skill `bikinpakeai` untuk Cursor: dokumentasi sinkronisasi codebase ke workspace BikinPakeAI, termasuk format `summaries.json` (objek datar berisi `summary` dan `sections` opsional) serta larangan menyertakan kode, kredensial, atau hash berkas."
+  },
+  ".dockerignore": {
+    "summary": "Daftar pengecualian konteks build Docker: menyembunyikan `.env*`, `node_modules`, `.next`, state lokal, tooling editor/CI, dokumentasi, serta berkas database dan log. Tujuannya menjaga image produksi tetap kecil dan bebas nilai rahasia."
+  },
+  ".github/copilot-instructions.md": {
+    "summary": "Instruksi singkat untuk GitHub Copilot yang menyuruh membaca `AGENTS.md` di root repo sebelum bekerja, lalu membuka berkas `.agents/skills/*/SKILL.md` yang relevan bila penemuan skill tidak tersedia. Menekankan penggunaan ulang auth, database, dan UI yang sudah ada."
+  },
+  ".gitignore": {
+    "summary": "Aturan Git untuk mengabaikan `node_modules`, `.next`, `.env*` (kecuali `.env.example`), berkas database lokal, laporan Playwright, konfigurasi lokal editor, serta folder `.github/workflows` yang saat ini belum di-track."
+  },
+  ".mcp.json": {
+    "summary": "Konfigurasi MCP tingkat proyek (dipakai Claude Code) yang mendaftarkan server `context7` bertipe `http` beserta URL-nya. Berkas ini menjadi jalur dokumentasi pustaka bagi agen tanpa menyimpan kredensial."
+  },
+  ".nvmrc": {
+    "summary": "Menetapkan versi Node.js yang dipakai proyek, yaitu 22, sejalan dengan syarat `engines` di `package.json` yang meminta Node 22.12.0 atau lebih baru."
+  },
+  ".prettierignore": {
+    "summary": "Daftar berkas yang dilewati Prettier, seperti `node_modules`, `.next`, `package-lock.json`, `drizzle/meta`, `next-env.d.ts`, laporan Playwright, dan `.env*`."
+  },
+  ".prettierrc.json": {
+    "summary": "Konfigurasi Prettier proyek: memakai titik koma, tanda kutip ganda, dan trailing comma pada semua tempat. Berlaku untuk `npm run format` dan `npm run format:check`."
+  },
+  ".vscode/mcp.json": {
+    "summary": "Konfigurasi MCP untuk VS Code yang mendaftarkan server `context7` bertipe `http` di bawah kunci `servers`, sehingga Copilot/agen di VS Code bisa memakai tool dokumentasi."
+  },
+  "agent.md": {
+    "summary": "Titik masuk alternatif bagi tool yang mencari berkas `agent.md`, yang mengarahkan pembaca ke `AGENTS.md` sebagai instruksi kanonik. Juga menautkan skill `starter-setup` dan `dev-database` serta `docs/backend.md` untuk pekerjaan backend."
+  },
+  "AGENTS.md": {
+    "summary": "Instruksi kanonik proyek untuk agen AI: alur prompt pertama (setup lalu build), pengelolaan database lokal, workflow Context7, peta kode dan batas tanggung jawab (`src/app`, `src/services`, `src/db/schema`, `src/lib`), aturan autentikasi/otorisasi, serta perintah verifikasi seperti `npm run check` dan `npm run build`. Berkas ini juga memuat blok aturan Next.js dan blok skill `bikinpakeai` yang ditulis ulang oleh tooling."
+  },
+  "CLAUDE.md": {
+    "summary": "Berkas penunjuk untuk Claude Code yang meminta membaca `@AGENTS.md` untuk konvensi proyek, alur Context7, dan peta skill. Menegaskan bahwa skill proyek berada di `.agents/skills/` dan dibaca langsung tanpa instalasi global."
+  },
+  "components.json": {
+    "summary": "Konfigurasi shadcn/ui dengan gaya `new-york`, RSC dan TSX aktif, berkas CSS `src/app/globals.css`, base color neutral, ikon Lucide, serta alias `@/components`, `@/components/ui`, `@/lib`, dan `@/lib/utils`. Dipakai CLI shadcn untuk menambah komponen UI ke `src/components/ui`."
+  },
+  "compose.dev.yaml": {
+    "summary": "Definisi Docker Compose untuk database pengembangan: satu service `postgres` berbasis image PostgreSQL 17 alpine dengan port yang dipublikasikan hanya ke loopback, volume bernama `postgres-data`, dan healthcheck `pg_isready`. Dijalankan lewat `npm run db:up` agar variabel dari `.env.local` termuat."
+  },
+  "compose.test.yaml": {
+    "summary": "Compose untuk server PostgreSQL pengujian sekali pakai: kredensial tetap `starter_test`, port acak di loopback, dan data di `tmpfs` sehingga tidak persisten. Hanya dipakai oleh `scripts/test.mjs` saat menjalankan unit test maupun Playwright."
+  },
+  "Dockerfile": {
+    "summary": "Image produksi multi-stage untuk app Next.js: stage `deps` memasang dependensi dari lockfile, `builder` menjalankan `npm run build` dengan placeholder env sekali pakai, lalu target `runtime` berisi output standalone. Menyediakan target `migrator` untuk menjalankan `scripts/migrate.mjs` sekali per rilis dan target `runner` sebagai default dengan HEALTHCHECK pada aset statis."
+  },
+  "docs/ai-workflow.md": {
+    "summary": "Panduan memakai editor AI: tabel berkas konfigurasi per editor (Codex, Claude Code, Cursor, VS Code/Copilot), cara mengaktifkan Context7 MCP, batas akses anonim, dan siklus membangun fitur lewat prompt. Menegaskan pemeriksaan koneksi harus dibuktikan lewat respons tool, bukan keberadaan berkas konfigurasi."
+  },
+  "docs/architecture.md": {
+    "summary": "Dokumentasi arsitektur: satu app, satu package, satu database PostgreSQL, dengan pohon direktori `src/` dan alur request dari form Better Auth sampai halaman `/app`. Menjelaskan alur **API route → session/validasi → service → Drizzle**, aturan kepemilikan baris, konfigurasi `.env.local`, connection pool, serta kompatibilitas dependensi."
+  },
+  "docs/backend.md": {
+    "summary": "Standar backend proyek memakai Notes sebagai contoh nyata: pembagian tanggung jawab route, validator, service, dan schema, plus tabel endpoint `/api/notes` dan `/api/admin/notes` beserta status HTTP dan format error. Juga mendokumentasikan akses berbasis peran lewat `src/lib/permissions.ts`, `withApiPermission`, dan `requirePermission`."
+  },
+  "docs/deployment.md": {
+    "summary": "Panduan hosting: variabel lingkungan produksi (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, opsional `MIGRATION_DATABASE_URL`), langkah `npm ci`/migrasi/build/start, dan penggunaan dua target Docker (`runner` dan `migrator`). Juga membahas connection pooling, perbedaan Compose lokal vs database terkelola, dan backup."
+  },
+  "docs/derivatives.md": {
+    "summary": "Penjelasan cara membuat turunan independen dengan `npm run create:variant -- dashboard ../my-dashboard`, termasuk syarat folder tujuan dan apa saja yang tidak disalin. Memuat resep singkat untuk dashboard dan chatbot serta aturan pemeliharaan keluarga starter (pertahankan `baseVersion`, perbarui `docs/variant.md`)."
+  },
+  "docs/local-development.md": {
+    "summary": "Panduan pengembangan lokal: apa yang berjalan di Docker (`compose.dev.yaml`, PostgreSQL 17) versus di host (Next.js), langkah `npm run setup` dan `npm run dev`, serta tabel perintah `db:up`, `db:status`, `db:logs`, `db:down`, `db:migrate`, dan `doctor`. Menjelaskan pula cara memakai `DATABASE_URL` eksternal dan verifikasi lewat `npm run test:setup`."
+  },
+  "docs/prompts.md": {
+    "summary": "Kumpulan contoh prompt siap pakai untuk memulai pekerjaan: setup lokal, fitur pertama, mengubah tampilan, mendiagnosis error, membuat turunan, memverifikasi fitur, dan menambah fitur backend lain mengikuti standar Notes."
+  },
+  "docs/variant.md": {
+    "summary": "Catatan perubahan varian PostgreSQL dibanding base SQLite: driver node-postgres dengan pool bersama, tabel auth memakai pgTable/boolean/timestamptz, riwayat migrasi PostgreSQL baru, peran `DATABASE_URL` dan `MIGRATION_DATABASE_URL`, setup Docker lokal, serta penyesuaian prefix cookie dan pengujian."
+  },
+  "drizzle/0000_auth.sql": {
+    "summary": "Migrasi awal yang membuat tabel inti Better Auth: `user`, `session`, `account`, dan `verification`, lengkap dengan foreign key `ON DELETE cascade` ke `user` serta indeks `account_user_id_idx`, `session_user_id_idx`, dan `verification_identifier_idx`."
+  },
+  "drizzle/0001_notes.sql": {
+    "summary": "Migrasi yang membuat tabel `notes` dengan primary key UUID, kolom `user_id`, `title` (varchar 160), `content` default kosong, dan timestamp, plus foreign key cascade ke `user` dan indeks `notes_user_created_id_idx` untuk urutan terbaru."
+  },
+  "drizzle/0002_roles.sql": {
+    "summary": "Migrasi yang menambahkan kolom `role`, `banned`, `ban_reason`, dan `ban_expires` ke tabel `user`, serta kolom `impersonated_by` ke tabel `session`, untuk mendukung plugin admin Better Auth."
+  },
+  "drizzle/meta/0000_snapshot.json": {
+    "summary": "Snapshot Drizzle Kit untuk migrasi `0000_auth`: mendeskripsikan tabel `public.user`, `public.session`, `public.account`, dan `public.verification` beserta kolom, kunci, dan indeksnya. Dipakai Drizzle Kit sebagai pembanding saat menghasilkan migrasi berikutnya."
+  },
+  "drizzle/meta/0001_snapshot.json": {
+    "summary": "Snapshot Drizzle Kit untuk migrasi `0001_notes`: versi skema setelah tabel `notes` ditambahkan ke empat tabel auth, mencakup kolom, foreign key cascade, dan indeks komposit pengurutan catatan."
+  },
+  "drizzle/meta/0002_snapshot.json": {
+    "summary": "Snapshot Drizzle Kit terbaru untuk migrasi `0002_roles`: skema lengkap dengan kolom peran dan ban pada `user` serta `impersonated_by` pada `session`. Menjadi acuan `npm run db:generate` untuk perubahan skema selanjutnya."
+  },
+  "drizzle/meta/_journal.json": {
+    "summary": "Jurnal migrasi Drizzle yang mencatat urutan tiga migrasi (`0000_auth`, `0001_notes`, `0002_roles`) dengan tag, indeks, dan timestamp, serta penanda `breakpoints`. Dipakai `scripts/migrate.mjs` dan Drizzle Kit untuk menentukan migrasi mana yang sudah diterapkan."
+  },
+  "drizzle.config.ts": {
+    "summary": "Konfigurasi Drizzle Kit: skema diambil dari `./src/db/schema/index.ts`, output migrasi ke `./drizzle`, dialek `postgresql`, dan kredensial dari `MIGRATION_DATABASE_URL` atau `DATABASE_URL` setelah memuat env Next.js."
+  },
+  "e2e/auth.spec.ts": {
+    "summary": "Test Playwright untuk autentikasi: memastikan pengunjung anonim dialihkan dari `/app` ke `/sign-in`, alur signup–sesi persisten–signout–password salah–signin berhasil, penolakan request lintas origin dan data signup tidak valid, serta tata letak halaman auth pada layar sempit."
+  },
+  "e2e/notes.spec.ts": {
+    "summary": "Test Playwright untuk API Notes: mewajibkan sesi nyata pada semua metode, menguji CRUD persisten dengan paginasi terbatas dan PATCH parsial, isolasi antar akun, penolakan mass assignment, validasi body/ID/paginasi, penolakan origin tidak aman, dan cookie sesi yang sudah dicabut."
+  },
+  "e2e/roles.spec.ts": {
+    "summary": "Test Playwright untuk akses berbasis peran: endpoint admin menjawab 401 tanpa sesi dan 403 untuk peran default, peran `admin` bisa membaca dan menghapus catatan akun lain (tetap dengan cek Origin), pencabutan peran langsung berlaku, dan tautan serta halaman `/admin` hanya tampil bagi peran yang berhak."
+  },
+  "eslint.config.mjs": {
+    "summary": "Konfigurasi ESLint flat config yang menggabungkan `eslint-config-next/core-web-vitals` dan preset TypeScript, dengan ignore untuk `.next`, `node_modules`, `next-env.d.ts`, serta laporan Playwright."
+  },
+  "LICENSE": {
+    "summary": "Lisensi MIT untuk proyek ini, dengan pemegang hak cipta kontributor ngodingpakeai tahun 2026. Teks izin dan penafian yang sama berlaku untuk komponen UI shadcn/ui sebagaimana dicatat di `THIRD_PARTY_NOTICES.md`."
+  },
+  "next-env.d.ts": {
+    "summary": "Berkas deklarasi tipe yang dihasilkan Next.js untuk mereferensikan tipe Next dan `next/image-types/global` serta tipe route yang dihasilkan. Berkas ini tidak boleh diedit manual."
+  },
+  "next.config.ts": {
+    "summary": "Konfigurasi Next.js: root Turbopack di direktori kerja, `poweredByHeader` dimatikan, dan `output: \"standalone\"` agar build menghasilkan server minimal yang dipakai Dockerfile."
+  },
+  "package-lock.json": {
+    "summary": "Lockfile npm yang mengunci versi seluruh dependensi dan devDependensi proyek (Next.js 16, React 19, Better Auth, Drizzle ORM, Tailwind v4, Playwright, dan lainnya). Dipakai `npm ci` di setup dan Dockerfile agar instalasi reprodusibel."
+  },
+  "package.json": {
+    "summary": "Manifest proyek `ngodingpakeai-starter` dengan skrip setup, dev, build, lint, typecheck, format, perintah database (`db:generate`, `db:migrate`, `db:up`, `db:down`, `db:status`, `db:logs`, `db:studio`), `role:set`, `doctor`, serta `test` dan `test:e2e`. Mencantumkan dependensi utama Next.js 16, Better Auth, Drizzle ORM dengan `pg`, Tailwind v4, Motion, Zod, dan Radix."
+  },
+  "playwright.config.ts": {
+    "summary": "Konfigurasi Playwright yang menolak berjalan tanpa `STARTER_TEST_DATABASE_URL` dari run uji, memakai satu worker non-paralel, base URL `http://localhost:3101`, dan menjalankan `npm run start` sebagai webServer dengan env uji. Hanya proyek Chromium yang aktif."
+  },
+  "postcss.config.mjs": {
+    "summary": "Konfigurasi PostCSS yang hanya memuat plugin `@tailwindcss/postcss` untuk memproses Tailwind CSS v4."
+  },
+  "README.md": {
+    "summary": "Dokumentasi utama starter: prasyarat Node 22.12+ dan Docker, langkah `npm run setup` lalu `npm run dev`, opsi memakai PostgreSQL yang sudah ada, tabel area yang disertakan, dan tabel perintah npm. Menjelaskan contoh backend Notes, akses berbasis peran, pembuatan turunan, hosting, dan troubleshooting."
+  },
+  "scripts/create-variant.mjs": {
+    "summary": "Skrip penyalin turunan yang mengekspor `createVariant(slug, destination, sourceRoot)` untuk menyalin allowlist sumber (src, scripts, tests, e2e, drizzle, docs, konfigurasi editor, dan berkas root) ke folder tujuan di luar repo. Skrip memperbarui identitas `starter.config.json`, nama `package.json` dan lockfile, README, serta `docs/variant.md`, sambil menolak tujuan yang sudah ada, path bersarang, atau lewat symlink."
+  },
+  "scripts/database.mjs": {
+    "summary": "Wrapper perintah database lokal (`up`, `down`, `status`, `logs`) yang dijalankan lewat `npm run db:*`. Skrip memuat environment, memvalidasi `DATABASE_URL`, memeriksa Docker Compose v2 dan daemon, lalu menjalankan `docker compose` dengan `compose.dev.yaml` dan nama project tersimpan."
+  },
+  "scripts/doctor.mjs": {
+    "summary": "Skrip diagnostik `npm run doctor` yang memeriksa versi Node, panjang secret auth, bentuk `BETTER_AUTH_URL`, koneksi PostgreSQL beserta keberadaan empat tabel auth, serta kelengkapan berkas instruksi, skill, dan konfigurasi Context7. Kegagalan dicetak per item dan mengubah exit code."
+  },
+  "scripts/lib.mjs": {
+    "summary": "Pustaka bersama untuk skrip npm: mengekspor `root`, `assertNode`, `runNpm`, `loadEnvironment`, `availablePostgresPort`, dan `prepareEnvironment`. Fungsi terakhir membuat secret auth, kredensial serta port PostgreSQL lokal, nama project Compose, dan `DATABASE_URL`, lalu menambahkan hanya nilai yang belum ada ke `.env.local`."
+  },
+  "scripts/migrate.mjs": {
+    "summary": "Skrip migrasi `npm run db:migrate` yang membuat pool PostgreSQL tunggal lalu menjalankan `migrate` Drizzle dari folder `drizzle`, memakai `MIGRATION_DATABASE_URL` bila ada. Error diterjemahkan lewat `databaseError` tanpa mencetak connection string."
+  },
+  "scripts/postgres.mjs": {
+    "summary": "Utilitas validasi PostgreSQL: `databaseUrl` memastikan URL berprotokol postgres, `localDatabaseUrl` menyusun URL dari kredensial lokal, `managesLocalDatabase` memeriksa apakah koneksi dikelola Docker Compose milik proyek, dan `databaseError` memetakan kode error umum menjadi pesan yang aman."
+  },
+  "scripts/prepare.mjs": {
+    "summary": "Skrip `predev` yang dijalankan sebelum `npm run dev`: memastikan versi Node, menyiapkan environment yang belum ada, lalu menyalakan database (`db:up`) dan menerapkan migrasi (`db:migrate`)."
+  },
+  "scripts/set-role.mjs": {
+    "summary": "Skrip `npm run role:set -- <email> <role>` untuk memberikan peran ke akun yang sudah ada dengan mengubah kolom `role` pada tabel `user`. Skrip memperingatkan peran yang tidak dideklarasikan di `src/lib/permissions.ts` dan mendukung beberapa peran dipisah koma."
+  },
+  "scripts/setup.mjs": {
+    "summary": "Skrip `npm run setup` yang menjalankan `npm ci` atau `npm install` sesuai keberadaan lockfile, lalu `npm run predev` dan `npm run doctor`, dan mencetak langkah berikutnya. Error menghentikan proses dengan exit code gagal."
+  },
+  "scripts/test-setup.mjs": {
+    "summary": "Pemeriksaan integrasi `npm run test:setup` yang menyalin starter ke folder sementara tanpa environment maupun dependensi, menjalankan setup dua kali, menulis penanda data, me-recreate container database, dan memastikan data bertahan serta `.env.local` tidak berubah. Pembersihan hanya menyentuh salinan dan volume sementaranya sendiri."
+  },
+  "scripts/test.mjs": {
+    "summary": "Runner `npm test` (mode `unit`) dan `npm run test:e2e` (mode `e2e`): menyalakan PostgreSQL sementara lewat `compose.test.yaml` dengan nama project acak, menyuntikkan `DATABASE_URL`, `BETTER_AUTH_SECRET`, dan `BETTER_AUTH_URL` uji, menjalankan migrasi, lalu `node --test` atau CLI Playwright. Selalu membersihkan container dan volume setelah selesai."
+  },
+  "src/app/(auth)/layout.tsx": {
+    "summary": "Layout route group `(auth)` yang memeriksa sesi lewat `getSession()` dan mengalihkan pengguna yang sudah masuk ke `siteConfig.homePath`. Menampilkan komponen `Brand` di header serta kontainer utama untuk halaman sign-in dan sign-up."
+  },
+  "src/app/(auth)/sign-in/page.tsx": {
+    "summary": "Halaman route `/sign-in` dengan metadata judul `Sign in` yang merender komponen klien `AuthForm` dalam mode `sign-in`."
+  },
+  "src/app/(auth)/sign-up/page.tsx": {
+    "summary": "Halaman route `/sign-up` dengan metadata judul `Create an account` yang merender `AuthForm` dalam mode `sign-up`."
+  },
+  "src/app/(protected)/admin/page.tsx": {
+    "summary": "Halaman route `/admin` yang dijaga `requirePermission({ notes: [\"read-any\"] })` sehingga merender not-found bagi peran tanpa izin. Halaman memanggil `listAnyNotes` dan menampilkan daftar catatan semua akun beserta nama dan email pemiliknya."
+  },
+  "src/app/(protected)/app/page.tsx": {
+    "summary": "Halaman route `/app`, layar utama setelah masuk, yang memakai `requireSession()` untuk mengambil pengguna dan `hasPermission` untuk menentukan tampilnya tautan ke `/admin`. Menampilkan sapaan, panel kanvas kosong untuk fitur pertama, dan info akun yang sedang masuk."
+  },
+  "src/app/(protected)/layout.tsx": {
+    "summary": "Layout untuk route group `(protected)` dengan `runtime = \"nodejs\"` yang memanggil `requireSession()` agar pengunjung anonim dialihkan ke sign-in. Menampilkan header berisi `Brand` dan `SignOutButton` serta kontainer `main` untuk halaman terproteksi."
+  },
+  "src/app/api/admin/notes/route.ts": {
+    "summary": "Route `GET /api/admin/notes` yang dibungkus `withApiPermission({ notes: [\"read-any\"] })` sehingga menjawab 401 tanpa sesi dan 403 tanpa izin. Query string divalidasi `listNotesSchema` lalu hasilnya diambil dari `listAnyNotes`."
+  },
+  "src/app/api/admin/notes/[id]/route.ts": {
+    "summary": "Route `DELETE /api/admin/notes/:id` yang dijaga `withApiPermission({ notes: [\"delete-any\"] })` dan tetap melewati cek Origin untuk mutasi. ID divalidasi `noteIdSchema`, catatan dihapus lewat `deleteAnyNote`, dan hasilnya 204 atau 404 `NOT_FOUND`."
+  },
+  "src/app/api/auth/[...all]/route.ts": {
+    "summary": "Route catch-all `GET` dan `POST` untuk `/api/auth/*` yang mendelegasikan seluruh endpoint autentikasi ke Better Auth melalui `toNextJsHandler(auth)`, dengan `runtime = \"nodejs\"`."
+  },
+  "src/app/api/notes/route.ts": {
+    "summary": "Route `GET /api/notes` (daftar catatan milik pengguna dengan paginasi) dan `POST /api/notes` (buat catatan) yang keduanya dibungkus `withApiSession`. Input divalidasi `listNotesSchema`/`createNoteSchema`, pemrosesan di `listNotes` dan `createNote`, dan POST mengembalikan 201 dengan header `Location`."
+  },
+  "src/app/api/notes/[id]/route.ts": {
+    "summary": "Route `GET`, `PATCH`, dan `DELETE` untuk `/api/notes/:id` yang memakai `withApiSession`, memvalidasi ID lewat `noteIdSchema`, dan body lewat `updateNoteSchema`. Semua operasi memakai `userId` dari sesi sehingga catatan milik akun lain menghasilkan 404 yang sama dengan catatan tidak ada."
+  },
+  "src/app/error.tsx": {
+    "summary": "Error boundary klien untuk App Router yang menampilkan pesan kesalahan umum dan tombol `Try again` untuk memanggil `reset`. Sengaja tidak menampilkan detail error ke pengguna."
+  },
+  "src/app/loading.tsx": {
+    "summary": "Komponen loading App Router sederhana dengan `role=\"status\"` yang menampilkan teks `Loading your app…` selama data halaman dimuat."
+  },
+  "src/app/not-found.tsx": {
+    "summary": "Halaman 404 global yang menampilkan kode 404, judul, dan tombol `Go home` menuju `/`. Juga dipakai saat `requirePermission` memanggil `notFound()` untuk menyembunyikan route terlarang."
+  },
+  "src/app/page.tsx": {
+    "summary": "Halaman beranda publik DEMUSTAR yang menyusun `ScrollProgress`, `SiteHeader`, `Hero`, lalu bagian `AboutSection`, `StructureSection`, `NewsSection`, `ActivitiesSection`, `AspirationCtaSection`, dan `GallerySection`, ditutup `SiteFooter`. Metadata memuat judul dan deskripsi serta Open Graph organisasi."
+  },
+  "src/app/globals.css": {
+    "summary": "Stylesheet global Tailwind v4 yang mendefinisikan token tema `@theme` (warna shadcn plus palet maritim `ink`, `surface`, `navy`, `gold`, `sand`), radius, font Plus Jakarta Sans, dan token gerak. Memuat layer base untuk body serta utilitas `.link-underline` dan `.text-balance`, termasuk pengaman agar elemen reveal tetap terlihat tanpa JavaScript."
+  },
+  "src/app/layout.tsx": {
+    "summary": "Root layout yang memuat font Plus Jakarta Sans sebagai variabel CSS, menetapkan metadata judul bertemplat dari `siteConfig`, dan membungkus konten dengan `Providers`. Menyertakan tautan skip-to-content `#main-content` dan atribut `lang=\"id\"`."
+  },
+  "src/components/auth-form.tsx": {
+    "summary": "Komponen klien `AuthForm` untuk sign-in dan sign-up yang memanggil `authClient.signIn.email` atau `authClient.signUp.email`, lalu mengalihkan ke `siteConfig.homePath` dan menyegarkan router. Menyediakan validasi HTML, status pending, pesan error ber-`role=\"alert\"`, dan tautan silang antara kedua mode."
+  },
+  "src/components/brand.tsx": {
+    "summary": "Komponen `Brand` yang menampilkan tautan ke `/` berisi ikon `Layers2` dan nama aplikasi dari `siteConfig.name`, dengan label aksesibilitas yang sesuai."
+  },
+  "src/components/providers.tsx": {
+    "summary": "Komponen klien `Providers` yang membungkus aplikasi dengan `MotionConfig reducedMotion=\"user\"` agar animasi Motion menghormati preferensi gerak pengguna."
+  },
+  "src/components/sign-out-button.tsx": {
+    "summary": "Tombol klien `SignOutButton` yang memanggil `authClient.signOut()`, mengalihkan ke `/sign-in`, dan menyegarkan router. Menampilkan status pending serta pesan error ber-`role=\"alert\"` bila proses gagal."
+  },
+  "src/components/site/hero.tsx": {
+    "summary": "Komponen klien `Hero` untuk beranda: latar gradien maritim dengan parallax berbasis scroll, judul dan subjudul dari `hero` di `src/lib/home-content.ts`, dua CTA, dan grid statistik dari `stats`. Statistik memakai `StatNumber` dengan `IntersectionObserver` dan hook `useCountUp` yang menghormati `prefers-reduced-motion`."
+  },
+  "src/components/site/home-sections.tsx": {
+    "summary": "Kumpulan bagian beranda DEMUSTAR: `AboutSection` (profil, visi, misi), `StructureSection` (kartu pengurus), `NewsSection` (kartu berita), `ActivitiesSection` (agenda dengan status), `AspirationCtaSection` (ajakan kirim aspirasi), dan `GallerySection` (cuplikan galeri). Semua memakai `Reveal`, `SectionHeading`, data placeholder dari `src/lib/home-content.ts`, serta `formatDate` berformat `id-ID`."
+  },
+  "src/components/site/reveal.tsx": {
+    "summary": "Komponen klien `Reveal` yang menganimasikan fade-up sekali per elemen saat masuk viewport memakai `motion`, dengan prop `delay`, `className`, dan `as` (`div`, `section`, atau `li`). Hanya `opacity` dan `transform` yang dianimasikan agar layout tidak bergeser, dan `useReducedMotion` sengaja dihindari demi keamanan hidrasi."
+  },
+  "src/components/site/scroll-progress.tsx": {
+    "summary": "Komponen klien `ScrollProgress` yang menampilkan bilah tipis emas di atas halaman sebagai indikator progres baca, memakai `useScroll` dan `useSpring` dari Motion. Disembunyikan dengan utilitas `motion-reduce:hidden` alih-alih `useReducedMotion`."
+  },
+  "src/components/site/site-footer.tsx": {
+    "summary": "Footer publik `SiteFooter` berisi identitas DEMUSTAR, navigasi dari `navItems`, dan blok kontak dari `contact` (email, WhatsApp, Instagram, alamat) yang masih placeholder. Menampilkan tahun hak cipta berjalan dan catatan bahwa data kontak menunggu diisi admin."
+  },
+  "src/components/site/site-header.tsx": {
+    "summary": "Header klien `SiteHeader` dengan latar transparan yang berubah saat halaman digulir, navigasi desktop dari `navItems`, dan tombol menu seluler beranimasi. Memuat `FormDropdown` berisi pilihan `formOptions` (per angkatan) yang menandai formulir belum tersedia bila URL belum diisi admin, dengan penutupan lewat klik luar atau tombol Escape."
+  },
+  "src/components/ui/button.tsx": {
+    "summary": "Primitif `Button` berbasis shadcn/ui dengan `buttonVariants` dari class-variance-authority, menyediakan varian `default`, `destructive`, `outline`, `secondary`, `ghost`, `link` dan ukuran dari `xs` sampai `icon-lg`. Mendukung `asChild` melalui `Slot.Root` dari Radix."
+  },
+  "src/components/ui/card.tsx": {
+    "summary": "Primitif kartu shadcn/ui yang mengekspor `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, dan `CardFooter`, masing-masing dengan atribut `data-slot` dan kelas Tailwind yang bisa ditimpa lewat `cn`."
+  },
+  "src/components/ui/input.tsx": {
+    "summary": "Primitif `Input` berupa elemen input bergaya shadcn/ui dengan border, fokus ring, dan penanganan status `aria-invalid` serta `disabled`, memakai `cn` untuk menggabungkan kelas."
+  },
+  "src/components/ui/label.tsx": {
+    "summary": "Primitif `Label` klien yang membungkus `LabelPrimitive.Root` dari Radix dan menambahkan gaya tipografi serta penanganan status disabled untuk `peer` maupun grup."
+  },
+  "src/config/site.ts": {
+    "summary": "Mengekspor `siteConfig` yang membaca `id`, `name`, dan `description` dari `starter.config.json` serta menetapkan `homePath` ke `/app`. Nilai ini dipakai layout, metadata, autentikasi, dan pengalihan setelah masuk."
+  },
+  "src/db/index.ts": {
+    "summary": "Koneksi database server-only: membuat `Pool` node-postgres dari `env.DATABASE_URL` dengan batas 5 koneksi dan timeout, menangani error koneksi idle, lalu membungkusnya dengan `drizzle(pool, { schema })`. Instance `db` disimpan di `globalThis` saat non-produksi agar hot reload tidak membuat pool baru."
+  },
+  "src/db/schema/account.ts": {
+    "summary": "Tabel `account` Better Auth untuk penyedia autentikasi dan kata sandi, berisi token akses/refresh/id, masa berlaku, `scope`, dan `password`, dengan foreign key cascade ke `user` serta indeks `account_user_id_idx`."
+  },
+  "src/db/schema/index.ts": {
+    "summary": "Titik ekspor tunggal seluruh tabel Drizzle: `user`, `session`, `account`, `verification`, dan `notes`. Dipakai Drizzle Kit, pool bersama, dan adapter Better Auth."
+  },
+  "src/db/schema/notes.ts": {
+    "summary": "Tabel `notes` contoh milik pengguna: `id` UUID acak, `userId` dengan foreign key cascade ke `user`, `title` varchar 160, `content` default string kosong, serta `createdAt`/`updatedAt` bertimezone. Menambahkan indeks `notes_user_created_id_idx` untuk pengurutan terbaru per pengguna."
+  },
+  "src/db/schema/session.ts": {
+    "summary": "Tabel `session` Better Auth yang menyimpan token unik, masa berlaku, IP, user agent, dan `userId` dengan foreign key cascade, plus kolom `impersonatedBy` untuk plugin admin serta indeks `session_user_id_idx`."
+  },
+  "src/db/schema/user.ts": {
+    "summary": "Tabel `user` Better Auth dengan id teks, nama, email unik, `emailVerified`, gambar, dan kolom plugin admin (`role`, `banned`, `banReason`, `banExpires`) serta timestamp. Komentar menegaskan signup tidak dapat menetapkan `role`."
+  },
+  "src/db/schema/verification.ts": {
+    "summary": "Tabel `verification` Better Auth untuk menyimpan `identifier`, `value`, dan `expiresAt` token verifikasi, dengan indeks `verification_identifier_idx` agar pencarian cepat."
+  },
+  "src/lib/api.ts": {
+    "summary": "Helper HTTP server-only: `ApiError` untuk error berstatus/kode, `withApiSession` yang memvalidasi sesi Better Auth, memeriksa Origin pada mutasi, menerjemahkan `ZodError` menjadi 422, dan menyetel `Cache-Control: private, no-store`, serta `withApiPermission` yang menambah cek izin peran sebelum handler berjalan. Juga menyediakan `readJson` yang mewajibkan `Content-Type: application/json`."
+  },
+  "src/lib/auth-client.ts": {
+    "summary": "Klien autentikasi browser yang dibuat dengan `createAuthClient` dari Better Auth dan plugin `adminClient({ ac, roles })`, memakai URL relatif agar tetap satu origin. Pengecekan peran di klien hanya untuk tampilan, bukan pengganti pemeriksaan server."
+  },
+  "src/lib/auth.ts": {
+    "summary": "Konfigurasi server Better Auth: adapter Drizzle dengan provider `pg`, email dan password aktif (panjang 8–128, verifikasi email dimatikan), prefix cookie berbasis identitas starter, serta plugin `admin` dengan `ac`, `roles`, `defaultRole`, dan `adminRoles` dari `src/lib/permissions.ts`. `nextCookies()` sengaja diletakkan paling akhir."
+  },
+  "src/lib/env.ts": {
+    "summary": "Validasi environment server dengan Zod: `DATABASE_URL` harus URL PostgreSQL lengkap, `BETTER_AUTH_SECRET` minimal 32 karakter, dan `BETTER_AUTH_URL` harus berupa origin tanpa path, query, atau kredensial dengan default `http://localhost:3000`. Hasilnya diekspor sebagai `env`."
+  },
+  "src/lib/home-content.ts": {
+    "summary": "Modul konten placeholder untuk beranda publik DEMUSTAR: `navItems`, `formOptions` per angkatan, `hero`, `stats`, `about`, `visionMission`, `shortStructure`, `latestNews`, `latestActivities`, `galleryPreview`, `aspirationCta`, dan `contact`, beserta tipe terkait. Semua nilai ditandai placeholder dan nantinya diganti pembacaan database lewat `src/services/*.service.ts`."
+  },
+  "src/lib/permissions.ts": {
+    "summary": "Mendefinisikan access control Better Auth: `statement` berisi `defaultStatements` plus resource `notes` dengan aksi `read-any` dan `delete-any`, `ac`, serta `roles` (`user` kosong dan `admin` dengan hak penuh). Mengekspor tipe `AppRole` dan `Permissions`, `DEFAULT_ROLE` = `user`, serta `ADMIN_ROLES` = `admin`."
+  },
+  "src/lib/session.ts": {
+    "summary": "Helper sesi server-only: `getSession` di-cache per request React, `requireSession` mengalihkan ke `/sign-in` bila anonim, `hasPermission` mengecek izin berdasarkan peran tersimpan, dan `requirePermission` memanggil `notFound()` agar route terlarang tidak terlihat. Semua membaca peran tersimpan sehingga pencabutan langsung berlaku."
+  },
+  "src/lib/utils.ts": {
+    "summary": "Berkas satu baris yang mengekspor ulang helper `cn` dari paket `cn` (penggabung kelas gaya shadcn/ui) agar bisa diimpor sebagai `@/lib/utils`."
+  },
+  "src/services/notes.service.ts": {
+    "summary": "Service server-only untuk catatan: `listNotes`, `getNote`, `createNote`, `updateNote`, dan `deleteNote` selalu memfilter `userId` dari sesi dan memilih kolom publik secara eksplisit. Bagian cross-account menyediakan `listAnyNotes` (join ke `user` untuk `ownerName`/`ownerEmail`) dan `deleteAnyNote` yang hanya aman di balik pemeriksaan izin."
+  },
+  "src/validators/notes.ts": {
+    "summary": "Skema Zod ketat untuk Notes: `createNoteSchema` (judul 1–160 karakter, konten maksimal 10.000 dengan default kosong), `updateNoteSchema` yang mewajibkan minimal satu field, `noteIdSchema` berupa UUID, dan `listNotesSchema` untuk `limit` 1–100 dan `offset`. Semua memakai `.strict()` dan mengekspor tipe `CreateNoteInput`, `UpdateNoteInput`, `ListNoteInput`-nya lewat inferensi."
+  },
+  "starter.config.json": {
+    "summary": "Identitas starter: id `postgres`, nama `Base Postgres`, deskripsi, `baseVersion` `0.1.0`, dan jenis database `postgresql`. Nilai ini dibaca `src/config/site.ts` dan diperbarui otomatis saat membuat turunan."
+  },
+  "tests/database.test.mjs": {
+    "summary": "Unit test `node:test` untuk migrasi PostgreSQL: menyisipkan baris user, session, dan notes, menjalankan ulang `scripts/migrate.mjs`, lalu memastikan data bertahan, default kolom benar, serta constraint unik email, foreign key cascade, dan penghapusan berantai bekerja."
+  },
+  "tests/setup.test.mjs": {
+    "summary": "Unit test untuk alur setup environment: memastikan `.env.local` baru berisi secret dan password acak, setup berulang tidak mengubah isi, kredensial dari process environment tidak ditulis ke disk, password dengan karakter khusus tetap utuh, serta `managesLocalDatabase` dan `databaseUrl` menolak URL non-PostgreSQL."
+  },
+  "tests/variant.test.mjs": {
+    "summary": "Unit test untuk `createVariant`: memastikan turunan mempertahankan berkas base dan `baseVersion`, mengganti identitas package serta README, dan tidak menyalin `.env.local`, database, `.git`, `uploads`, symlink, maupun konfigurasi lokal editor. Juga menguji penolakan tujuan yang sudah ada, folder bersarang, dan path lewat symlink."
+  },
+  "THIRD_PARTY_NOTICES.md": {
+    "summary": "Catatan pihak ketiga yang menyatakan bahwa primitif UI di `src/components/ui` berasal dari shadcn/ui dengan lisensi MIT, dan bahwa dependensi lain mempertahankan lisensi masing-masing."
+  },
+  "tsconfig.json": {
+    "summary": "Konfigurasi TypeScript: target ES2017, mode `strict`, `noEmit`, resolusi modul `bundler`, JSX `react-jsx`, plugin Next, dan alias path `@/*` ke `./src/*`. Mencakup semua berkas `.ts`/`.tsx` serta tipe hasil generate Next.js."
+  }
+}
