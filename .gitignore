@@ -20,3 +20,8 @@ coverage/
 .vercel/
 .claude/settings.local.json
 .codex/config.local.toml
+
+# Kept on disk for future CI setup, but not tracked: the current GitHub token has
+# no workflow scope, so pushing this file is rejected. Remove this rule once a
+# token with the workflow scope is used.
+.github/workflows/
