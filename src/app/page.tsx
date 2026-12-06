@@ -1,22 +1,44 @@
-import { Brand } from "@/components/brand";
-import { StarterIntro } from "@/components/starter-intro";
-import { getSession } from "@/lib/session";
+import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { Hero } from "@/components/site/hero";
+import { ScrollProgress } from "@/components/site/scroll-progress";
+import {
+  AboutSection,
+  ActivitiesSection,
+  AspirationCtaSection,
+  GallerySection,
+  NewsSection,
+  StructureSection,
+} from "@/components/site/home-sections";
 
-export default async function Home() {
-  const session = await getSession();
+export const metadata: Metadata = {
+  title: "DEMUSTAR — Satu Suara, Satu Tujuan, Bersama Membangun Perubahan",
+  description:
+    "Pusat informasi, publikasi, dan aspirasi taruna DEMUSTAR Politeknik Bumi AKPELNI.",
+  openGraph: {
+    title: "DEMUSTAR — Satu Suara, Satu Tujuan",
+    description:
+      "Pusat informasi, publikasi, dan aspirasi taruna DEMUSTAR Politeknik Bumi AKPELNI.",
+    type: "website",
+  },
+};
+
+export default function HomePage() {
   return (
     <>
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
-        <Brand />
-        <span className="rounded-md border px-2.5 py-1 font-mono text-xs text-muted-foreground">
-          POSTGRES / 01
-        </span>
-      </header>
-      <StarterIntro signedIn={Boolean(session)} />
-      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-6 pb-8 text-sm text-muted-foreground sm:px-10">
-        <span>Made for your next idea.</span>
-        <span>ngodingpakeai / starters</span>
-      </footer>
+      <ScrollProgress />
+      <SiteHeader />
+      <main id="main-content">
+        <Hero />
+        <AboutSection />
+        <StructureSection />
+        <NewsSection />
+        <ActivitiesSection />
+        <AspirationCtaSection />
+        <GallerySection />
+      </main>
+      <SiteFooter />
     </>
   );
 }

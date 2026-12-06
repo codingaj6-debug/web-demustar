@@ -26,38 +26,56 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", Inter, Arial,
+    Helvetica, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Modern Luxury Maritime palette */
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
 }
 
 :root {
   --radius: 0.75rem;
-  --background: #fafafa;
-  --foreground: #191919;
-  --card: #ffffff;
-  --card-foreground: #191919;
-  --primary: #bb371e;
-  --primary-foreground: #ffffff;
-  --secondary: #f0f0ef;
-  --muted: #f4f4f3;
-  --muted-foreground: #656561;
-  --border: #e4e4e1;
-  --destructive: #b91c1c;
+  --background: #141414;
+  --foreground: #f6f1e4;
+  --card: #1e1e1e;
+  --card-foreground: #f6f1e4;
+  --primary: #c9a227;
+  --primary-foreground: #141414;
+  --secondary: #2b2b2b;
+  --muted: #242424;
+  --muted-foreground: #a5a096;
+  --border: #333333;
+  --destructive: #d9534f;
+
+  /* Maritime accents */
+  --ink: #141414;
+  --surface: #2b2b2b;
+  --navy: #142b4a;
+  --gold: #c9a227;
+  --sand: #f6f1e4;
 }
 
+/* The site is designed dark-first ("Modern Luxury Maritime").
+   The .dark class keeps the same palette so components stay consistent. */
 .dark {
-  --background: #161616;
-  --foreground: #f5f5f4;
-  --card: #202020;
-  --card-foreground: #f5f5f4;
-  --primary: #fb846b;
-  --primary-foreground: #29100a;
-  --secondary: #2d2d2b;
-  --muted: #252525;
-  --muted-foreground: #b0b0aa;
-  --border: #3b3b37;
-  --destructive: #ff8a8a;
+  --background: #141414;
+  --foreground: #f6f1e4;
+  --card: #1e1e1e;
+  --card-foreground: #f6f1e4;
+  --primary: #c9a227;
+  --primary-foreground: #141414;
+  --secondary: #2b2b2b;
+  --muted: #242424;
+  --muted-foreground: #a5a096;
+  --border: #333333;
+  --destructive: #d9534f;
 }
+
 
 @layer base {
   * {
@@ -65,6 +83,16 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Safety net: if JavaScript never runs, scroll-reveal elements must still be
+     visible. Motion sets inline opacity, so this only applies when it is absent. */
+  html:not(.js-ready) [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Parallax is decorative only — remove it for reduced-motion visitors. */
+  [data-reduced="true"] {
+    transform: none !important;
   }
   button,
   a,
@@ -78,6 +106,41 @@
     cursor: pointer;
   }
   ::selection {
-    background: #bb371e22;
+    background: #c9a22733;
   }
 }
+
+/* Motion tokens — one shared "language of movement" (see design system). */
+@theme {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-reveal: 520ms;
+}
+
+@layer utilities {
+  /* Gold hairline that animates in on hover/focus for links in the navbar. */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.35rem;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-smooth);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+

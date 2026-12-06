@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { hasPermission, requireSession } from "@/lib/session";
-import { CopyPrompt } from "@/components/copy-prompt";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Your app" };
@@ -11,8 +10,6 @@ export default async function AppPage() {
   const { user } = await requireSession();
   // Hiding the link is presentation only. /admin and its API guard themselves.
   const isAdmin = await hasPermission(user.id, { notes: ["read-any"] });
-  const prompt =
-    "Read AGENTS.md and use the build-feature skill. Replace the blank app page with [describe your first feature]. Keep authentication working, store any user data with Drizzle and PostgreSQL, and use Context7 to check library APIs.";
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -39,10 +36,6 @@ export default async function AppPage() {
           A reading list? A space for project ideas? Tell your AI editor what
           you need, and build from this blank canvas.
         </p>
-        <blockquote className="my-6 border-l-2 border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-          {prompt}
-        </blockquote>
-        <CopyPrompt text={prompt} />
       </section>
       {isAdmin && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card px-5 py-4">
