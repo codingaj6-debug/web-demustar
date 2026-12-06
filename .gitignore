@@ -25,3 +25,6 @@ coverage/
 # no workflow scope, so pushing this file is rejected. Remove this rule once a
 # token with the workflow scope is used.
 .github/workflows/
+
+# Temporary file lists produced while syncing with BikinPakeAI
+.pending-list.txt
