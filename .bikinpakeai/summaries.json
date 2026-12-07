@@ -376,5 +376,29 @@
   },
   "public/README.md": {
     "summary": "Dokumentasi folder public: menjelaskan bahwa foto hero DEMUSTAR belum diunggah dan cara memasangnya lewat hero.image di src/lib/home-content.ts, termasuk ukuran dan format yang disarankan."
+  },
+  "src/app/(standalone)/layout.tsx": {
+    "summary": "Layout route group (standalone): hanya merender main dengan id main-content, tanpa header/footer publik. Dipakai /flowmead yang punya nav dan footer sendiri."
+  },
+  "src/app/(standalone)/flowmead/page.tsx": {
+    "summary": "Halaman /flowmead: beranda DEMUSTAR gaya Flowmead. Hero navy dengan headline serif, dashboard yang miring mengikuti kursor di belakang rumput WebGL, marquee mitra, lalu section Keunggulan dengan tiga kartu use case."
+  },
+  "src/app/(standalone)/flowmead/flowmead.css": {
+    "summary": "Seluruh CSS halaman /flowmead. Skala root 100vw/144 (cap 11.5px) dengan breakpoint 900px dan 560px, token navy #142b4a dan gold #c9a227, plus aturan prefers-reduced-motion yang mematikan animasi dekoratif."
+  },
+  "src/lib/flowmead-content.ts": {
+    "summary": "Konten halaman /flowmead: nav, heroCopy, partners fiktif, workflowSteps untuk dashboard, useCases tiga kartu, dan sectionCopy. Semua teks placeholder, tidak ada data resmi yang dikarang."
+  },
+  "src/components/site/grass-canvas.tsx": {
+    "summary": "Kanvas WebGL rumput interaktif. Klip angin direkam tersembunyi menjadi ~40 frame, shader membuang latar biru lewat d = blue - max(r,g) dengan alpha 1 - smoothstep(.05,.26,d), lalu dua frame terdekat di-blend sesuai posisi horizontal kursor. Fallback gradien bila WebGL tidak ada, dan hanya still saat reduced motion."
+  },
+  "src/components/site/demo-dashboard.tsx": {
+    "summary": "Dashboard demo DEMUSTAR yang bisa dimainkan: tilt perspective 160rem sampai ±4.5 derajat dengan easing 8% per frame, tiga langkah alur yang bisa di-drag dengan pointer capture dan konektor S-curve yang digambar ulang, zoom 60-110%, reset tata letak, serta tombol terbitkan."
+  },
+  "src/components/site/use-case-card.tsx": {
+    "summary": "Kartu use case navy dengan rumput yang bergeser melawan pointer sampai 1.6rem. Berisi tiga scene: OrbitScene dari use-case-scenes, baris tiga langkah mini dengan chip, dan grafik tren yang titik serta angkanya mengikuti posisi horizontal kursor."
+  },
+  "src/components/site/use-case-scenes.tsx": {
+    "summary": "OrbitScene: mainan fisika dua cakram yang dihubungkan rod kaku 123px. Tiap cakram ditarik pegas ke posisi rumah, tertarik kursor dalam radius 200px, dan bisa digenggam lalu dilempar. Rod dijaga panjangnya dengan satu iterasi koreksi."
   }
 }
