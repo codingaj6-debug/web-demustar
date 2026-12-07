@@ -358,5 +358,23 @@
   },
   "tsconfig.json": {
     "summary": "Konfigurasi TypeScript: target ES2017, mode `strict`, `noEmit`, resolusi modul `bundler`, JSX `react-jsx`, plugin Next, dan alias path `@/*` ke `./src/*`. Mencakup semua berkas `.ts`/`.tsx` serta tipe hasil generate Next.js."
+  },
+  "src/app/(public)/layout.tsx": {
+    "summary": "Layout bersama untuk semua halaman publik: merender ScrollProgress, SiteHeader, main dengan id main-content, dan SiteFooter. Route group (public) menjaga URL tetap bersih tanpa segmen tambahan."
+  },
+  "src/app/(public)/page.tsx": {
+    "summary": "Halaman Beranda publik DEMUSTAR. Menyusun Hero lalu section About, Structure, News, Activities, AspirationCta, dan Gallery. Header/footer berasal dari layout (public) sehingga halaman ini hanya merender konten."
+  },
+  "src/app/(public)/berita/page.tsx": {
+    "summary": "Halaman daftar berita di rute /berita. Menampilkan header halaman dan komponen NewsList; metadata berisi judul Berita dan deskripsi publikasi DEMUSTAR."
+  },
+  "src/app/(public)/berita/[slug]/page.tsx": {
+    "summary": "Halaman detail berita /berita/[slug]. Mencari artikel di newsArchive, memanggil notFound() bila tidak ada, memakai generateStaticParams untuk 9 slug contoh, dan menampilkan meta, gambar placeholder, isi contoh, serta berita terkait sekategori."
+  },
+  "src/components/site/news-list.tsx": {
+    "summary": "Komponen klien daftar berita: tab kategori dengan indikator layoutId, pencarian judul/ringkasan, pagination 6 per halaman, dan empty state dengan tombol atur ulang. selectTab dan updateQuery mereset halaman ke 1 tanpa efek samping render."
+  },
+  "public/README.md": {
+    "summary": "Dokumentasi folder public: menjelaskan bahwa foto hero DEMUSTAR belum diunggah dan cara memasangnya lewat hero.image di src/lib/home-content.ts, termasuk ukuran dan format yang disarankan."
   }
 }
