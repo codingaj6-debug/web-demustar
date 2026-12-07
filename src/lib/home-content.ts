@@ -109,7 +109,17 @@ export type NewsItem = {
   category: string;
   excerpt: string;
   date: string;
+  /** Reading time in minutes, shown on the list and detail pages. */
+  readingTime: number;
 };
+
+/** Kategori berita. Dipakai tab filter; "Semua" ditambahkan di UI. */
+export const newsCategories = [
+  "Pengumuman",
+  "Kegiatan",
+  "Prestasi",
+  "Akademik",
+] as const;
 
 export const latestNews: NewsItem[] = [
   {
@@ -119,6 +129,7 @@ export const latestNews: NewsItem[] = [
     excerpt:
       "Ringkasan singkat berita. Konten ini adalah placeholder sampai pengurus menerbitkan berita asli melalui dashboard.",
     date: "2026-02-14",
+    readingTime: 3,
   },
   {
     slug: "contoh-berita-2",
@@ -127,6 +138,7 @@ export const latestNews: NewsItem[] = [
     excerpt:
       "Setiap kartu memuat kategori, judul, ringkasan, dan tanggal. Thumbnail diganti dengan foto asli DEMUSTAR.",
     date: "2026-02-09",
+    readingTime: 4,
   },
   {
     slug: "contoh-berita-3",
@@ -135,6 +147,71 @@ export const latestNews: NewsItem[] = [
     excerpt:
       "Belum ada berita yang diterbitkan. Placeholder menjaga tata letak tetap utuh tanpa mengarang data resmi.",
     date: "2026-02-02",
+    readingTime: 2,
+  },
+];
+
+/**
+ * Daftar berita untuk halaman /berita.
+ *
+ * Sengaja berisi 9 item placeholder agar pagination (6 per halaman) benar-benar
+ * terlihat bekerja. Semua teks ditandai contoh — tidak ada berita resmi karangan.
+ */
+export const newsArchive: NewsItem[] = [
+  ...latestNews,
+  {
+    slug: "contoh-berita-4",
+    title: "Contoh berita keempat untuk halaman kedua",
+    category: "Akademik",
+    excerpt:
+      "Placeholder berita keempat. Digunakan untuk menguji pagination dan pencarian pada halaman daftar berita.",
+    date: "2026-01-28",
+    readingTime: 3,
+  },
+  {
+    slug: "contoh-berita-5",
+    title: "Contoh berita kelima",
+    category: "Kegiatan",
+    excerpt:
+      "Placeholder berita kelima. Kategori, tanggal, dan waktu baca diisi data contoh sampai admin menerbitkan konten asli.",
+    date: "2026-01-21",
+    readingTime: 5,
+  },
+  {
+    slug: "contoh-berita-6",
+    title: "Contoh berita keenam",
+    category: "Pengumuman",
+    excerpt:
+      "Placeholder berita keenam. Setiap kartu dapat diklik menuju halaman detail berita.",
+    date: "2026-01-15",
+    readingTime: 2,
+  },
+  {
+    slug: "contoh-berita-7",
+    title: "Contoh berita ketujuh",
+    category: "Prestasi",
+    excerpt:
+      "Placeholder berita ketujuh. Thumbnail akan menampilkan foto asli DEMUSTAR setelah diunggah admin.",
+    date: "2026-01-09",
+    readingTime: 4,
+  },
+  {
+    slug: "contoh-berita-8",
+    title: "Contoh berita kedelapan",
+    category: "Akademik",
+    excerpt:
+      "Placeholder berita kedelapan. Pencarian memfilter berdasarkan judul dan ringkasan.",
+    date: "2026-01-03",
+    readingTime: 3,
+  },
+  {
+    slug: "contoh-berita-9",
+    title: "Contoh berita kesembilan",
+    category: "Kegiatan",
+    excerpt:
+      "Placeholder berita kesembilan. Menandai akhir data contoh sebelum konten asli tersedia.",
+    date: "2025-12-27",
+    readingTime: 2,
   },
 ];
 

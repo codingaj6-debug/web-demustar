@@ -1,7 +1,7 @@
 {
   "id": "postgres",
-  "name": "Base Postgres",
-  "description": "An AI-friendly foundation with Drizzle and PostgreSQL.",
+  "name": "DEMUSTAR AKPELNI",
+  "description": "Situs resmi DEMUSTAR Politeknik Bumi AKPELNI: pusat informasi, publikasi, dan aspirasi taruna.",
   "baseVersion": "0.1.0",
   "database": "postgresql"
 }

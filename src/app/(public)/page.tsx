@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/site/hero";
-import { ScrollProgress } from "@/components/site/scroll-progress";
 import {
   AboutSection,
   ActivitiesSection,
@@ -24,21 +21,20 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Header and footer come from the shared `(public)` layout, so this page only
+ * renders its own content.
+ */
 export default function HomePage() {
   return (
     <>
-      <ScrollProgress />
-      <SiteHeader />
-      <main id="main-content">
-        <Hero />
-        <AboutSection />
-        <StructureSection />
-        <NewsSection />
-        <ActivitiesSection />
-        <AspirationCtaSection />
-        <GallerySection />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <AboutSection />
+      <StructureSection />
+      <NewsSection />
+      <ActivitiesSection />
+      <AspirationCtaSection />
+      <GallerySection />
     </>
   );
 }

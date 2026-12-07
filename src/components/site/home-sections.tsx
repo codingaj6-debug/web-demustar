@@ -194,7 +194,7 @@ export function NewsSection() {
                 </div>
                 <h3 className="mt-3 text-base font-semibold leading-6 text-sand">
                   <Link
-                    href="/berita"
+                    href={`/berita/${article.slug}`}
                     className="link-underline decoration-gold/60"
                   >
                     {article.title}
