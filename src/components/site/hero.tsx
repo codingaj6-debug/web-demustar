@@ -127,7 +127,7 @@ export function Hero() {
               className="object-cover"
             />
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-navy via-ink to-ink" />
+            <div className="absolute inset-0 bg-gradient-to-br from-navy/45 via-transparent to-transparent" />
           )}
         </motion.div>
 
@@ -140,10 +140,10 @@ export function Hero() {
           }}
         />
 
-        {/* Layered overlay: stronger at the bottom-left where the text sits. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40" />
-        <div className="absolute inset-0 bg-ink/45" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
+        {/* Light overlay only — the aurora field must stay visible through the
+            glass panels, so the hero no longer paints an opaque backdrop. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/25 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink/70 to-transparent" />
       </motion.div>
 
       <div className="mx-auto max-w-6xl px-5 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-24">
@@ -151,11 +151,11 @@ export function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="max-w-3xl"
+          className="glass glass-sheen max-w-3xl rounded-3xl p-7 sm:p-10"
         >
           <motion.p
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-gold"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-gold backdrop-blur-sm"
           >
             <Compass className="size-3.5" aria-hidden="true" />
             {hero.eyebrow}
@@ -192,7 +192,7 @@ export function Hero() {
             </Link>
             <Link
               href={hero.secondaryCta.href}
-              className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-sand transition-all duration-200 hover:border-gold hover:text-gold active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex items-center gap-2 rounded-md border border-glass-border bg-white/5 px-5 py-3 text-sm font-medium text-sand backdrop-blur-sm transition-all duration-200 hover:border-gold hover:bg-gold/10 hover:text-gold active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {hero.secondaryCta.label}
             </Link>
@@ -210,10 +210,9 @@ export function Hero() {
 
         <motion.dl
           initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          animate="show"
           variants={container}
-          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border/70 pt-8 sm:mt-20 lg:grid-cols-4"
+          className="glass mt-8 grid grid-cols-2 gap-x-6 gap-y-8 rounded-2xl p-6 sm:mt-10 sm:p-8 lg:grid-cols-4"
         >
           {stats.map((stat) => (
             <motion.div key={stat.label} variants={item}>

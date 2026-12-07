@@ -35,7 +35,7 @@ function FormDropdown({ onNavigate }: { onNavigate?: () => void }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex w-full items-center justify-between gap-1.5 rounded-md border border-gold/40 px-3 py-2 text-xs font-semibold tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:w-auto lg:justify-start"
+        className="inline-flex w-full items-center justify-between gap-1.5 rounded-md border border-gold/40 bg-gold/5 px-3 py-2 text-xs font-semibold tracking-[0.12em] text-gold backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:w-auto lg:justify-start"
       >
         FORMULIR TARUNA
         <motion.span
@@ -55,7 +55,7 @@ function FormDropdown({ onNavigate }: { onNavigate?: () => void }) {
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: reduce ? 0 : -6, height: 0 }}
             transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="static mt-2 w-full overflow-hidden rounded-lg border bg-card shadow-xl lg:absolute lg:right-0 lg:z-50 lg:mt-2 lg:w-56"
+            className="glass-strong static mt-2 w-full overflow-hidden rounded-lg lg:absolute lg:right-0 lg:z-50 lg:mt-2 lg:w-56"
           >
             <ul className="p-1.5">
               {formOptions.map((option, index) => {
@@ -85,7 +85,7 @@ function FormDropdown({ onNavigate }: { onNavigate?: () => void }) {
                       className={cn(
                         "group flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                         available
-                          ? "hover:bg-secondary hover:text-gold"
+                          ? "hover:bg-white/10 hover:text-gold"
                           : "cursor-not-allowed text-muted-foreground",
                       )}
                     >
@@ -129,10 +129,10 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b transition-colors duration-300",
+        "sticky top-0 z-40 w-full transition-colors duration-300",
         scrolled
-          ? "border-border bg-ink/95 backdrop-blur-md"
-          : "border-transparent bg-transparent",
+          ? "glass-strong border-x-0 border-t-0 border-b border-glass-border"
+          : "border-b border-transparent bg-transparent",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
@@ -174,7 +174,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-          className="inline-flex size-9 items-center justify-center rounded-md border text-sand transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:hidden"
+          className="inline-flex size-9 items-center justify-center rounded-md border border-glass-border bg-white/5 text-sand backdrop-blur-sm transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -203,7 +203,7 @@ export function SiteHeader() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t bg-ink lg:hidden"
+            className="glass-strong overflow-hidden border-x-0 border-t border-b-0 lg:hidden"
           >
             <nav aria-label="Navigasi seluler" className="px-5 py-4">
               <ul className="flex flex-col">
@@ -220,7 +220,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block border-b border-border/60 py-3 text-sm text-sand transition-colors hover:text-gold"
+                      className="block border-b border-white/10 py-3 text-sm text-sand transition-colors hover:text-gold"
                     >
                       {item.label}
                     </Link>

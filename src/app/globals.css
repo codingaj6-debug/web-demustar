@@ -83,6 +83,15 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Deep base so the fixed `.aurora` field reads as a glow, not a wash. */
+    background-image: linear-gradient(180deg, #0c1018 0%, #101218 45%, #0a0c11 100%);
+    background-attachment: fixed;
+  }
+
+  /* Content sits above the decorative aurora field. */
+  body > * {
+    position: relative;
+    z-index: 1;
   }
   /* Safety net: if JavaScript never runs, scroll-reveal elements must still be
      visible. Motion sets inline opacity, so this only applies when it is absent. */
@@ -115,6 +124,120 @@
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-reveal: 520ms;
+}
+
+/* ---------------------------------------------------------------
+   Glassmorphism system (DEMUSTAR).
+   Panels are translucent frosted glass over a dark maritime gradient.
+   `--glass-*` tokens keep every surface consistent.
+   --------------------------------------------------------------- */
+@theme {
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+}
+
+:root {
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+}
+
+/* Frosted panel. Deliberate ceiling: real `backdrop-filter: blur()` costs GPU
+   on every composited layer, so blur stays modest (14px) and is dropped
+   entirely for visitors who ask for reduced transparency. */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Soft specular sheen across the top edge of a card. */
+.glass-sheen {
+  position: relative;
+}
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Decorative colour field behind the glass. Purely visual, so it is hidden
+   for reduced-transparency visitors along with the blur. */
+.aurora {
+  position: fixed;
+  inset: -20vmax;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      38vmax 30vmax at 18% 12%,
+      rgba(201, 162, 39, 0.55),
+      transparent 62%
+    ),
+    radial-gradient(
+      42vmax 32vmax at 82% 8%,
+      rgba(46, 110, 200, 0.7),
+      transparent 64%
+    ),
+    radial-gradient(
+      46vmax 34vmax at 66% 78%,
+      rgba(201, 162, 39, 0.4),
+      transparent 62%
+    ),
+    radial-gradient(
+      40vmax 30vmax at 8% 72%,
+      rgba(28, 72, 138, 0.8),
+      transparent 66%
+    );
+  filter: blur(28px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .aurora {
+    display: none;
+  }
+}
+
+/* Accessibility: honour reduced transparency / increased contrast. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: #1b1b1f;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-strong {
+    background: #101014;
+    border-color: rgba(255, 255, 255, 0.55);
+  }
 }
 
 @layer utilities {

@@ -89,7 +89,7 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-xl border bg-card p-6">
+          <div className="glass glass-sheen rounded-2xl p-6">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
               Visi
             </h3>
@@ -118,11 +118,8 @@ export function AboutSection() {
 
 export function StructureSection() {
   return (
-    <section
-      aria-labelledby="structure-title"
-      className="border-y bg-card/40"
-    >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <section aria-labelledby="structure-title" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="glass rounded-3xl px-6 py-12 sm:px-10 sm:py-14">
         <Reveal>
           <SectionHeading
             id="structure-title"
@@ -134,8 +131,8 @@ export function StructureSection() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {shortStructure.map((person, index) => (
             <Reveal as="li" key={`${person.division}-${index}`} delay={index * 0.06}>
-              <article className="group h-full rounded-xl border bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-gold/50">
-                <div className="flex size-11 items-center justify-center rounded-full border border-gold/30 bg-gold/5 text-sm font-semibold text-gold">
+              <article className="glass glass-sheen group h-full rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:border-gold/50">
+                <div className="flex size-11 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-sm font-semibold text-gold">
                   {person.role.slice(0, 2).toUpperCase()}
                 </div>
                 <h3 className="mt-4 text-sm font-semibold text-sand">
@@ -173,14 +170,14 @@ export function NewsSection() {
       <ul className="mt-8 grid gap-5 md:grid-cols-3">
         {latestNews.map((article, index) => (
           <Reveal as="li" key={article.slug} delay={index * 0.07}>
-            <article className="group h-full overflow-hidden rounded-xl border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]">
+            <article className="glass glass-sheen group h-full overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:border-gold/40">
               {/* Thumbnail placeholder */}
-              <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-navy/60 to-surface">
+              <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-navy/60 to-surface/40">
                 <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
                   Thumbnail 16:10
                 </div>
               </div>
-              <div className="p-5">
+              <div className="border-t border-white/10 p-5">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="rounded-full border border-gold/30 px-2 py-0.5 text-gold">
                     {article.category}
@@ -220,11 +217,8 @@ const statusStyles: Record<string, string> = {
 
 export function ActivitiesSection() {
   return (
-    <section
-      aria-labelledby="activities-title"
-      className="border-y bg-card/40"
-    >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <section aria-labelledby="activities-title" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="glass rounded-3xl px-6 py-12 sm:px-10 sm:py-14">
         <Reveal>
           <SectionHeading
             id="activities-title"
@@ -233,10 +227,10 @@ export function ActivitiesSection() {
             action={{ label: "Semua kegiatan", href: "/kegiatan" }}
           />
         </Reveal>
-        <ul className="mt-8 divide-y rounded-xl border bg-card">
+        <ul className="glass glass-sheen mt-8 divide-y divide-white/10 overflow-hidden rounded-2xl">
           {latestActivities.map((activity, index) => (
             <Reveal as="li" key={activity.slug} delay={index * 0.06}>
-              <article className="group flex flex-col gap-3 p-5 transition-colors hover:bg-secondary/40 sm:flex-row sm:items-center sm:justify-between">
+              <article className="group flex flex-col gap-3 p-5 transition-colors hover:bg-white/[0.06] sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span
@@ -261,7 +255,7 @@ export function ActivitiesSection() {
                 <Link
                   href="/kegiatan"
                   aria-label={`Detail kegiatan: ${activity.title}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border px-3 py-1.5 text-xs text-muted-foreground transition-colors group-hover:border-gold/50 group-hover:text-gold sm:self-auto"
+                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-glass-border bg-white/5 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-sm transition-colors group-hover:border-gold/50 group-hover:text-gold sm:self-auto"
                 >
                   Detail
                   <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -279,14 +273,18 @@ export function AspirationCtaSection() {
   return (
     <section aria-labelledby="aspiration-title" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
       <Reveal>
-        <div className="relative overflow-hidden rounded-2xl border border-gold/25 bg-gradient-to-br from-navy/70 via-card to-ink p-8 sm:p-12">
+        <div className="glass-strong glass-sheen relative overflow-hidden rounded-3xl p-8 sm:p-12">
           <div
             aria-hidden="true"
-            className="absolute -right-16 -top-16 size-56 rounded-full border border-gold/15"
+            className="absolute -right-20 -top-20 size-64 rounded-full bg-gold/10 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -right-6 -top-6 size-32 rounded-full border border-gold/10"
+            className="absolute -right-16 -top-16 size-56 rounded-full border border-gold/20"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -right-6 -top-6 size-32 rounded-full border border-gold/15"
           />
           <div className="relative max-w-xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
@@ -320,11 +318,8 @@ export function AspirationCtaSection() {
 
 export function GallerySection() {
   return (
-    <section
-      aria-labelledby="gallery-title"
-      className="border-t bg-card/40"
-    >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <section aria-labelledby="gallery-title" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="glass rounded-3xl px-6 py-12 sm:px-10 sm:py-14">
         <Reveal>
           <SectionHeading
             id="gallery-title"
@@ -338,16 +333,16 @@ export function GallerySection() {
             <Reveal as="li" key={photo.id} delay={index * 0.06}>
               <Link
                 href="/galeri"
-                className="group block overflow-hidden rounded-lg border bg-gradient-to-br from-surface to-ink transition-all duration-200 hover:border-gold/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="glass group block overflow-hidden rounded-2xl transition-all duration-200 hover:border-gold/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <div className="aspect-square overflow-hidden">
+                <div className="aspect-square overflow-hidden bg-gradient-to-br from-white/[0.07] to-transparent">
                   <div className="flex h-full items-center justify-center p-3 text-center text-[10px] uppercase leading-4 tracking-[0.14em] text-muted-foreground/60 transition-transform duration-300 group-hover:scale-105">
                     Foto dokumentasi
                     <br />
                     placeholder
                   </div>
                 </div>
-                <p className="truncate border-t px-3 py-2 text-xs text-muted-foreground">
+                <p className="truncate border-t border-white/10 px-3 py-2 text-xs text-muted-foreground">
                   {photo.caption}
                 </p>
               </Link>

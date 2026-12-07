@@ -3,8 +3,8 @@ import { contact, navItems } from "@/lib/home-content";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-ink">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+    <footer className="mx-auto mt-16 max-w-6xl px-5 sm:px-8">
+      <div className="glass rounded-t-3xl px-6 py-12 sm:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5">
@@ -55,7 +55,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs text-muted-foreground">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} DEMUSTAR. Hak cipta dilindungi.</span>
           <span className="text-muted-foreground/70">
             Data kontak ditandai placeholder sampai diisi admin.

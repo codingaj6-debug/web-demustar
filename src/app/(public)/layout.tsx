@@ -11,6 +11,7 @@ export default function PublicLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
+      <div className="aurora" aria-hidden="true" />
       <ScrollProgress />
       <SiteHeader />
       <main id="main-content">{children}</main>

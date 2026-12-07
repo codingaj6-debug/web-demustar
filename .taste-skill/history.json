@@ -1,0 +1,20 @@
+{
+ "palettes": [
+  "cobalt-on-sand"
+ ],
+ "types": [
+  "source-serif"
+ ],
+ "dealt": [
+  "host",
+  "source-serif",
+  "instrument"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-07T11:15:30.251Z",
+   "seed": "aa42f88e"
+  }
+ ]
+}
